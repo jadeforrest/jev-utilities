@@ -174,19 +174,3 @@ test('estimateTokens is about a quarter of the characters', () => {
   const n = estimateTokens(spec, [{ id: 1, state: 'x'.repeat(4000) }]);
   assert.ok(n >= 1000 && n < 1100, String(n));
 });
-
-test('the executable entry point runs with real I/O and sets the exit code', () => {
-  const { spawnSync } = require('node:child_process') as typeof import('node:child_process');
-  const path = require('node:path') as typeof import('node:path');
-  const tsx = path.join(__dirname, '..', 'node_modules', '.bin', 'tsx');
-  const cli = path.join(__dirname, '..', 'src', 'cli.ts');
-  const ex = path.join(__dirname, '..', 'examples');
-  const help = spawnSync(tsx, [cli, '--help'], { encoding: 'utf8' });
-  assert.equal(help.status, 0);
-  assert.match(help.stdout, /Usage: jev-categorize/);
-  const dry = spawnSync(tsx, [cli, '--categories', `${ex}/categories.json`, '--input', `${ex}/items.json`, '--dry-run'], { encoding: 'utf8' });
-  assert.equal(dry.status, 0);
-  assert.equal(JSON.parse(dry.stdout).state, 'I was charged twice this month');
-  assert.match(dry.stderr, /dry run: 2 item/);
-  assert.equal(spawnSync(tsx, [cli], { encoding: 'utf8' }).status, 1);
-});

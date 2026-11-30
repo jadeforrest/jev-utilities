@@ -35,6 +35,7 @@ export interface CliDeps {
   makeClient(apiKey: string, model: string): SystemOne;
 }
 
+// Stryker disable all: real I/O bindings, never exercised in-process by the tests.
 export const realDeps: CliDeps = {
   readFile: (p) => fs.readFileSync(p, 'utf8'),
   writeFile: (p, d) => fs.writeFileSync(p, d),
@@ -44,6 +45,7 @@ export const realDeps: CliDeps = {
   loadEnvFile: (p) => process.loadEnvFile(p),
   makeClient: (key, model) => new JevClient(key, { model }),
 };
+// Stryker restore all
 
 function readJson(deps: CliDeps, path: string, what: string): unknown {
   try {
@@ -125,6 +127,8 @@ export async function runCli(argv: string[], deps: CliDeps = realDeps): Promise<
   }
 }
 
+// Stryker disable all: process entry point; covered only by the subprocess test in bin.test.ts.
 if (require.main === module) {
   runCli(process.argv.slice(2)).then((code) => { process.exitCode = code; });
 }
+// Stryker restore all

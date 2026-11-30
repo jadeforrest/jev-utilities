@@ -27,6 +27,7 @@
   "private": true,
   "devDependencies": {
     "@stryker-mutator/core": "^9.6.1",
+    "@stryker-mutator/tap-runner": "^9.6.1",
     "@stryker-mutator/typescript-checker": "^9.6.1",
     "@types/node": "^22.20.5",
     "c8": "^10.1.3",

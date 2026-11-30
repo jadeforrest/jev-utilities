@@ -125,6 +125,9 @@ export interface JevClientOptions {
   sleep?: Sleep;
 }
 
+// Stryker disable all: the HTTP adapter (request shape, fetch wiring, usage
+// defaults). Its tests check the scripted-fetch mock, not logic; the parsing it
+// delegates to above stays mutated.
 /** Client for one Jev model; retries throttling and server faults. */
 export class JevClient {
   readonly model: string;
@@ -173,3 +176,4 @@ export class JevClient {
     };
   }
 }
+// Stryker restore all

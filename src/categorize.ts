@@ -157,6 +157,8 @@ export async function categorize(
 ): Promise<CategorizeRun> {
   const minConfidence = opts.minConfidence ?? spec.minConfidence ?? DEFAULT_MIN_CONFIDENCE;
   const question = questionFor(spec);
+  // Stryker disable next-line ArrayDeclaration: equivalent — every index is assigned before
+  // return, so a presized and an empty array end up identical.
   const results: Categorized[] = new Array(items.length);
   let inputTokens = 0;
   let costUsd = 0;

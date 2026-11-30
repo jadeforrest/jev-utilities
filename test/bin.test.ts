@@ -168,3 +168,19 @@ test('install.sh never replaces a foreign file and rejects unknown flags', () =>
   assert.equal(fs.readFileSync(dest, 'utf8'), 'theirs');
   assert.equal(install(s, ['--bogus']).code, 2);
 });
+
+// src/cli.ts as a real process (moved here from cli.test.ts so every subprocess
+// test lives in this file, which the mutation run leaves out).
+test('the executable entry point runs with real I/O and sets the exit code', () => {
+  const tsx = path.join(REPO, 'node_modules', '.bin', 'tsx');
+  const cli = path.join(REPO, 'src', 'cli.ts');
+  const ex = path.join(REPO, 'examples');
+  const help = spawnSync(tsx, [cli, '--help'], { encoding: 'utf8' });
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /Usage: jev-categorize/);
+  const dry = spawnSync(tsx, [cli, '--categories', `${ex}/categories.json`, '--input', `${ex}/items.json`, '--dry-run'], { encoding: 'utf8' });
+  assert.equal(dry.status, 0);
+  assert.equal(JSON.parse(dry.stdout).state, 'I was charged twice this month');
+  assert.match(dry.stderr, /dry run: 2 item/);
+  assert.equal(spawnSync(tsx, [cli], { encoding: 'utf8' }).status, 1);
+});
