@@ -125,9 +125,6 @@ export interface JevClientOptions {
   sleep?: Sleep;
 }
 
-// Stryker disable all: the HTTP adapter (request shape, fetch wiring, usage
-// defaults). Its tests check the scripted-fetch mock, not logic; the parsing it
-// delegates to above stays mutated.
 /** Client for one Jev model; retries throttling and server faults. */
 export class JevClient {
   readonly model: string;
@@ -140,6 +137,7 @@ export class JevClient {
     if (!apiKey) throw new Error('A TypeSafe API key is required (set TYPESAFE_API_KEY)');
     this.apiKey = apiKey;
     this.model = opts.model ?? DEFAULT_MODEL;
+    // Stryker disable next-line all: the real fetch binding; tests always inject one.
     this.fetchImpl = opts.fetch ?? (fetch as unknown as FetchLike);
     this.endpoint = opts.endpoint ?? DEFAULT_ENDPOINT;
     this.sleep = opts.sleep ?? realSleep;
@@ -151,13 +149,16 @@ export class JevClient {
    * @throws JevHttpError on a non-2xx after retries, or Error on a malformed answer
    */
   async systemOne(req: JevRequest): Promise<JevResult> {
+    // Stryker disable next-line all: request body shape — mutants here measure the mock, not logic.
     const body = JSON.stringify({ state: req.state, model: this.model, questions: req.questions });
     const wire = await withRetry(async () => {
+      // Stryker disable all: the HTTP request (method, headers) — mutants here measure the mock, not logic.
       const res = await this.fetchImpl(this.endpoint, {
         method: 'POST',
         headers: { Authorization: `Bearer ${this.apiKey}`, 'Content-Type': 'application/json' },
         body,
       });
+      // Stryker restore all
       const text = await res.text();
       if (!res.ok) throw new JevHttpError(res.status, text);
       return JSON.parse(text) as WireResponse;
@@ -176,4 +177,3 @@ export class JevClient {
     };
   }
 }
-// Stryker restore all

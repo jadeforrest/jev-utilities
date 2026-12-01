@@ -11,7 +11,7 @@ Tap runner (each test file is its own node process, so coverage is per test file
 
 `test/bin.test.ts` is left out of the run: it holds every subprocess test (bin/jev-categorize, install.sh, src/cli.ts as a process), which never load the instrumented sources. Keep new subprocess tests in that file.
 
-Mutated (the full list lives in the config): `src/categorize.ts`, `src/retry.ts`, `src/pool.ts`, `src/client.ts`, `src/cli.ts`. Fenced off at the code with `// Stryker disable all`: the `JevClient` HTTP adapter in client.ts and the real-I/O `realDeps` and `require.main` entry in cli.ts (mutants there measure mock fidelity). `src/index.ts` is re-exports only.
+Mutated (the full list lives in the config): `src/categorize.ts`, `src/retry.ts`, `src/pool.ts`, `src/client.ts`, `src/cli.ts`. Fenced off at the code with `// Stryker disable` comments, because mutants there measure mock fidelity: in client.ts only the default `fetch` binding, the request body line and the `fetchImpl(...)` call (method, headers); in cli.ts the real-I/O `realDeps` and the `require.main` entry. The rest of `JevClient` (constructor key check and defaults, the answer-parsing loop, usage and model fallbacks, cost) is mutated. `src/index.ts` is re-exports only.
 
 ### Baseline — 2026-11-30, cold full run (7.5 min), Stryker 9.6.1
 
@@ -19,9 +19,11 @@ Mutated (the full list lives in the config): `src/categorize.ts`, `src/retry.ts`
 |---|---|---|---|---|---|
 | src/categorize.ts | 98.95 | 94 | 0 | 1 | 0 |
 | src/cli.ts | 100.00 | 55 | 0 | 0 | 0 |
-| src/client.ts | 100.00 | 21 | 0 | 0 | 0 |
+| src/client.ts | 100.00 | 29 | 0 | 0 | 0 |
 | src/pool.ts | 100.00 | 7 | 2 | 0 | 0 |
 | src/retry.ts | 95.24 | 14 | 6 | 1 | 0 |
+
+Composite: 99.04 (199 killed, 8 timeout, 2 survived). client.ts row is from 2026-11-30's re-run after narrowing its disable fence from the whole `JevClient` class to the HTTP call alone (21 → 29 killed; score unchanged at 100). That scope change, not a test change, moved the numbers; client.ts's mutants were re-tested, not reused from the incremental cache.
 
 All 8 timeouts were checked and are genuine infinite loops (emptied loop bodies, reversed counters in `forEachConcurrent` and `withRetry`), not hidden survivors.
 
