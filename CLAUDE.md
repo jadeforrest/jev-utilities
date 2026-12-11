@@ -11,7 +11,7 @@ Tap runner (each test file is its own node process, so coverage is per test file
 
 `test/bin.test.ts` is left out of the run: it holds every subprocess test (bin/jev-categorize, install.sh, src/cli.ts as a process), which never load the instrumented sources. Keep new subprocess tests in that file.
 
-Mutated (the full list lives in the config): `src/categorize.ts`, `src/retry.ts`, `src/pool.ts`, `src/client.ts`, `src/cli.ts`. Fenced off at the code with `// Stryker disable` comments, because mutants there measure mock fidelity: in client.ts only the default `fetch` binding, the request body line and the `fetchImpl(...)` call (method, headers); in cli.ts the real-I/O `realDeps` and the `require.main` entry. The rest of `JevClient` (constructor key check and defaults, the answer-parsing loop, usage and model fallbacks, cost) is mutated. `src/index.ts` is re-exports only.
+Mutated (the full list lives in the config): `src/categorize.ts`, `src/retry.ts`, `src/pool.ts`, `src/client.ts`, `src/strip.ts`, `src/cli.ts`. The vendored `src/vendor/strip-invisible.ts` is not mutated (verbatim quarantine copy). Fenced off at the code with `// Stryker disable` comments, because mutants there measure mock fidelity: in client.ts only the default `fetch` binding, the request body line and the `fetchImpl(...)` call (method, headers); in cli.ts the real-I/O `realDeps` and the `require.main` entry. The rest of `JevClient` (constructor key check and defaults, the answer-parsing loop, usage and model fallbacks, cost) is mutated. `src/index.ts` is re-exports only.
 
 ### Baseline — 2026-11-30, cold full run (7.5 min), Stryker 9.6.1
 
