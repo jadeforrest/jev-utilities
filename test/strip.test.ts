@@ -26,7 +26,7 @@ test('vendored stripInvisible passes every shared quarantine fixture', () => {
 
 test('vendored files name their quarantine source commit', () => {
   const commit = '13754ae7b6d0d5c720c6d045421e21eef9ed7609';
-  assert.match(fs.readFileSync(path.join(__dirname, '..', 'src', 'vendor', 'strip-invisible.ts'), 'utf8').split('\n')[0], new RegExp(commit));
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'src', 'vendor', 'strip-invisible.ts'), 'utf8').split('\n').slice(0, 3).join('\n'), new RegExp(commit)); // Stryker may prepend a `// @ts-nocheck` line
   assert.match(fs.readFileSync(path.join(__dirname, 'fixtures', 'strip_invisible.SOURCE.txt'), 'utf8'), new RegExp(commit));
 });
 
