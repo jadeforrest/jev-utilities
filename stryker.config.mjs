@@ -33,6 +33,7 @@ export default {
     'src/retry.ts',
     'src/pool.ts',
     'src/client.ts',
+    'src/strip.ts',
     'src/cli.ts',
   ],
 

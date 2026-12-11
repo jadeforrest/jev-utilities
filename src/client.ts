@@ -1,4 +1,5 @@
 import { withRetry, realSleep, Sleep } from './retry';
+import { stripState } from './strip';
 
 /**
  * Client for TypeSafe's Jev, a "System One" decision model
@@ -149,8 +150,10 @@ export class JevClient {
    * @throws JevHttpError on a non-2xx after retries, or Error on a malformed answer
    */
   async systemOne(req: JevRequest): Promise<JevResult> {
+    // Before withRetry: a key collision throws here, so nothing is sent or retried.
+    const state = stripState(req.state);
     // Stryker disable next-line all: request body shape — mutants here measure the mock, not logic.
-    const body = JSON.stringify({ state: req.state, model: this.model, questions: req.questions });
+    const body = JSON.stringify({ state, model: this.model, questions: req.questions });
     const wire = await withRetry(async () => {
       // Stryker disable all: the HTTP request (method, headers) — mutants here measure the mock, not logic.
       const res = await this.fetchImpl(this.endpoint, {
