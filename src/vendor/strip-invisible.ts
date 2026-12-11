@@ -1,4 +1,4 @@
-// Vendored from quarantine, ts/src/index.ts, commit 89df550ec6090b15b37d648522d51b3088f90b4d.
+// Vendored from quarantine, ts/src/index.ts, commit 13754ae7b6d0d5c720c6d045421e21eef9ed7609.
 // Everything below this header is a verbatim copy; no edits. Only stripInvisible is used here.
 // To check drift: compare lines 4 onward with ts/src/index.ts at that commit.
 // TypeScript port of quarantine's pure pieces. The Python package is the reference;
