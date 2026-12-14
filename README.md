@@ -102,6 +102,21 @@ const { results, costUsd } = await categorize(client, spec, items, { minConfiden
 Every item's `state` is sent to TypeSafe's API. Keep it to what the decision needs —
 an excerpt, not a whole record — and use `--dry-run` to see exactly what goes out.
 
+### Invisible characters
+
+Before a request is sent, `JevClient.systemOne()` removes invisible characters (zero-width,
+bidi, Unicode tag, control and private-use characters; newline and tab stay) from every string
+in `state`, including object keys. `jev-categorize` goes through the client, so it gets this
+too. The stripper is a vendored copy of quarantine's `strip_invisible` (see the header of
+`src/vendor/strip-invisible.ts` for the source commit). Strings Jev echoes back or that you
+cache by `state` may therefore differ from your originals. A `state` made only of invisible
+characters is sent as `""`.
+
+If two keys of one object become identical after stripping, `systemOne()` throws
+`StateKeyCollisionError` (exported) before sending anything. Its message is fixed and
+contains no key or value text; `jev-categorize` reports that item as failed and carries on
+with the rest. Callers that reach Jev without this client are not covered.
+
 ## Cost and limits
 
 Jev bills input tokens only, $0.042 per million. The API allows ~40 requests/s; the

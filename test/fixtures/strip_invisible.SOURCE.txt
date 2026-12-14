@@ -1,0 +1,2 @@
+Source: quarantine tests/fixtures/strip_invisible.json, commit 13754ae7b6d0d5c720c6d045421e21eef9ed7609.
+Copied byte-for-byte (JSON allows no header, so the commit is recorded here).
