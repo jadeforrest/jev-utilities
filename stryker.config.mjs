@@ -13,8 +13,16 @@ export default {
   tap: {
     // bin.test.ts is left out: it spawns bin/jev-categorize, install.sh and
     // src/cli.ts as subprocesses, which are slow and never load the
-    // instrumented sources, so they cost time and kill nothing.
-    testFiles: ['test/*.test.ts', '!test/bin.test.ts'],
+    // instrumented sources, so they cost time and kill nothing. The tap runner
+    // doesn't honour '!' negation in testFiles, so the files are listed; add a
+    // new test file here too.
+    testFiles: [
+      'test/categorize.test.ts',
+      'test/cli.test.ts',
+      'test/client.test.ts',
+      'test/pool.test.ts',
+      'test/retry.test.ts',
+    ],
     nodeArgs: ['--import', 'tsx', '--test-reporter=tap', '-r', '{{hookFile}}', '{{testFile}}'],
   },
   coverageAnalysis: 'perTest',
