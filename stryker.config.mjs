@@ -22,6 +22,7 @@ export default {
       'test/client.test.ts',
       'test/pool.test.ts',
       'test/retry.test.ts',
+      'test/strip.test.ts',
     ],
     nodeArgs: ['--import', 'tsx', '--test-reporter=tap', '-r', '{{hookFile}}', '{{testFile}}'],
   },
