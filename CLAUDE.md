@@ -2,7 +2,7 @@
 
 TypeScript client for TypeSafe's Jev plus the `jev-categorize` CLI. See README.md.
 
-- Tests: `npm test` (node:test under tsx). Types: `npm run typecheck`. Coverage: `npm run coverage`.
+- Tests: `npm test` (node:test under tsx, which strips types without checking them). Types: `npm run typecheck`, also run as `pretest`, so `npm test` fails on type errors instead of leaving them for Stryker's typescript checker. Coverage: `npm run coverage`.
 - Mutation testing: `npm run test:mutation` (StrykerJS, config in `stryker.config.mjs`). Reports go to the gitignored `reports/mutation/`.
 
 ## Mutation testing

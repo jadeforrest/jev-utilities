@@ -15,6 +15,7 @@
     "build": "tsc",
     "prepare": "tsc",
     "categorize": "tsx src/cli.ts",
+    "pretest": "npm run typecheck",
     "test": "tsx --test test/*.test.ts",
     "coverage": "c8 --reporter=text --reporter=json-summary --include 'src/**' tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
